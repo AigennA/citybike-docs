@@ -9,7 +9,7 @@ public class ReceiptHelper
     private const decimal PensionerDiscount = 0.2m;
     private const decimal StaffDiscount = 0.5m;
 
-    public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
+    public string Make(string? customerName, int seconds, int bikeId, CustomerType customerType, string? email, bool sendEmail)
     {
         string receipt = "";
         receipt = receipt + Greeting(customerName);
@@ -59,17 +59,17 @@ public class ReceiptHelper
     }
 
     // Rabatt beroende på kundtyp
-    private static decimal Discount(decimal price, int customerType)
+    private static decimal Discount(decimal price, CustomerType customerType)
     {
-        if (customerType == 1)
+        if (customerType == CustomerType.Student)
         {
             return price * StudentDiscount;
         }
-        if (customerType == 2)
+        if (customerType == CustomerType.Pensioner)
         {
             return price * PensionerDiscount;
         }
-        if (customerType == 3)
+        if (	customerType == CustomerType.Staff)
         {
             return price * StaffDiscount;
         }
