@@ -31,17 +31,9 @@ public class ReceiptHelper
         }
         decimal amountToPay = price - discount;
         receipt = receipt + "Att betala: " + amountToPay.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
-        if (sendEmail)
-        {
-            if (email != null && email.Contains("@"))
-            {
-                receipt = receipt + "Skickas till " + email + "\n";
-            }
-            else
-            {
-                receipt = receipt + "Ingen giltig e-postadress, kvittot skickas inte\n";
-            }
-        }
+       
+        receipt = receipt + EmailLine(email, sendEmail);
+
         return receipt;
     }
     // Hälsning: med namn om det finns, annars bara "Hej!"
@@ -82,5 +74,19 @@ public class ReceiptHelper
             return price * StaffDiscount;
         }
         return 0;
+    }
+    
+    // E-postraden: tom om kunden inte vill ha kvitto via e-post
+    private static string EmailLine(string? email, bool sendEmail)
+    {
+        if (!sendEmail)
+        {
+            return "";
+        }
+        if (email != null && email.Contains("@"))
+        {
+            return "Skickas till " + email + "\n";
+        }
+        return "Ingen giltig e-postadress, kvittot skickas inte\n";
     }
  }
