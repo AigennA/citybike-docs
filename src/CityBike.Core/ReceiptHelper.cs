@@ -4,6 +4,10 @@ namespace CityBike.Core;
 
 public class ReceiptHelper
 {
+    private const int SecondsPerMinute = 60;
+    private const decimal StudentDiscount = 0.1m;
+    private const decimal PensionerDiscount = 0.2m;
+    private const decimal StaffDiscount = 0.5m;
     public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
     {
         string receipt = "";
@@ -23,8 +27,8 @@ public class ReceiptHelper
             receipt = receipt + "Hej!\n";
         }
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
-        int startedMinutes = seconds / 60;
-        if (seconds % 60 != 0)
+        int startedMinutes = seconds / SecondsPerMinute;
+          if (seconds % SecondsPerMinute != 0)
         {
             startedMinutes = startedMinutes + 1;
         }
@@ -38,15 +42,15 @@ public class ReceiptHelper
         decimal discount = 0;
         if (customerType == 1)
         {
-            discount = price * 0.1m;
+            discount = price * StudentDiscount;
         }
         else if (customerType == 2)
         {
-            discount = price * 0.2m;
+            discount = price * PensionerDiscount;
         }
         else if (customerType == 3)
         {
-            discount = price * 0.5m;
+            discount = price * StaffDiscount;
         }
         if (discount > 0)
         {
