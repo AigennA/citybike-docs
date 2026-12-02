@@ -18,7 +18,7 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
 
     [Fact]
 
-    //Cykel 99 finns inte, så svaret ska vara 400
+    //Cykel 99 finns inte, så svaret ska vara 404
     public async Task GetBike_UnknownId_ReturnsNotFound()
     {
         HttpResponseMessage response = await _client.GetAsync("/api/bikes/99");
@@ -53,7 +53,7 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
 
     [Fact]
 
-    // T11: utann nyckel får man inte se kundlista, svaret 400
+    // T11: utann nyckel får man inte se kundlista, svaret 401
     public async Task GetAdminCustomers_WithoutKey_ReturnsUnauthorized()
     {
         HttpResponseMessage response = await _client.GetAsync("/api/admin/customers");
