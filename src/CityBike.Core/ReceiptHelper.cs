@@ -22,19 +22,9 @@ public class ReceiptHelper
         }
         receipt = receipt + "Tid: " + startedMinutes + " påbörjade minuter\n";
         receipt = receipt + "Pris före rabatt: " + price.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
-        decimal discount = 0;
-        if (customerType == 1)
-        {
-            discount = price * StudentDiscount;
-        }
-        else if (customerType == 2)
-        {
-            discount = price * PensionerDiscount;
-        }
-        else if (customerType == 3)
-        {
-            discount = price * StaffDiscount;
-        }
+        
+        decimal discount = Discount(price, customerType);
+        
         if (discount > 0)
         {
             receipt = receipt + "Rabatt: " + discount.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
@@ -75,4 +65,22 @@ public class ReceiptHelper
         }
         return startedMinutes;
     }
-}
+
+    // Rabatt beroende på kundtyp
+    private static decimal Discount(decimal price, int customerType)
+    {
+        if (customerType == 1)
+        {
+            return price * StudentDiscount;
+        }
+        if (customerType == 2)
+        {
+            return price * PensionerDiscount;
+        }
+        if (customerType == 3)
+        {
+            return price * StaffDiscount;
+        }
+        return 0;
+    }
+ }
