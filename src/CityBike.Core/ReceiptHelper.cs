@@ -8,6 +8,7 @@ public class ReceiptHelper
     private const decimal StudentDiscount = 0.1m;
     private const decimal PensionerDiscount = 0.2m;
     private const decimal StaffDiscount = 0.5m;
+     private readonly PriceCalculator _priceCalculator = new();
 
     public string Make(string? customerName, int seconds, int bikeId, CustomerType customerType, string? email, bool sendEmail)
     {
@@ -15,11 +16,7 @@ public class ReceiptHelper
         receipt = receipt + Greeting(customerName);
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
        int startedMinutes = StartedMinutes(seconds);
-        decimal price = 10 + startedMinutes * 2.5m;
-        if (price > 250)
-        {
-            price = 250;
-        }
+        decimal price = _priceCalculator.Calculate(seconds);
         receipt = receipt + "Tid: " + startedMinutes + " påbörjade minuter\n";
           receipt = receipt + "Pris före rabatt: " + FormatAmount(price) + "\n";
         
