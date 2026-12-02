@@ -8,27 +8,14 @@ public class ReceiptHelper
     private const decimal StudentDiscount = 0.1m;
     private const decimal PensionerDiscount = 0.2m;
     private const decimal StaffDiscount = 0.5m;
+
     public string Make(string? customerName, int seconds, int bikeId, int customerType, string? email, bool sendEmail)
     {
         string receipt = "";
-        if (customerName != null)
-        {
-            if (customerName.Length > 0)
-            {
-                receipt = receipt + "Hej " + customerName + "!\n";
-            }
-            else
-            {
-                receipt = receipt + "Hej!\n";
-            }
-        }
-        else
-        {
-            receipt = receipt + "Hej!\n";
-        }
+        receipt = receipt + Greeting(customerName);
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
         int startedMinutes = seconds / SecondsPerMinute;
-          if (seconds % SecondsPerMinute != 0)
+        if (seconds % SecondsPerMinute != 0)
         {
             startedMinutes = startedMinutes + 1;
         }
@@ -70,5 +57,14 @@ public class ReceiptHelper
             }
         }
         return receipt;
+    }
+    // Hälsning: med namn om det finns, annars bara "Hej!"
+    private static string Greeting(string? customerName)
+    {
+        if (string.IsNullOrEmpty(customerName))
+        {
+            return "Hej!\n";
+        }
+        return "Hej " + customerName + "!\n";
     }
 }
